@@ -52,6 +52,8 @@ multicloud:
 
 # Generate a secret for clouds.yaml
 # Doc: https://github.com/openstack-exporter/openstack-exporter#openstack-configuration
+# Set clouds_yaml_secret_name to use an existing Secret instead. The Secret must contain a clouds.yaml key.
+clouds_yaml_secret_name: ""
 clouds_yaml_config: |
   clouds.yaml: |
       clouds:

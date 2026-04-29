@@ -43,3 +43,10 @@ Create chart name and version as used by the chart label.
 {{- define "openstack-exporter.chart" -}}
 {{- printf "%s-%s" .Chart.Name .Chart.Version | replace "+" "_" | trunc 63 | trimSuffix "-" -}}
 {{- end -}}
+
+{{/*
+Name of the Secret containing clouds.yaml.
+*/}}
+{{- define "openstack-exporter.cloudsYamlSecretName" -}}
+{{- default "openstack-config" .Values.clouds_yaml_secret_name -}}
+{{- end -}}

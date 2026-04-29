@@ -45,7 +45,7 @@ spec:
       volumes:
       - name: openstack-config
         secret:
-          secretName: openstack-config
+          secretName: {{ include "openstack-exporter.cloudsYamlSecretName" . }}
     {{- with .Values.hostAliases }}
       hostAliases:
 {{ toYaml . | indent 8 }}
